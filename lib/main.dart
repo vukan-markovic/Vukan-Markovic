@@ -51,10 +51,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   final GlobalKey _aboutKey = GlobalKey();
   final GlobalKey _skillsKey = GlobalKey();
   final GlobalKey _experienceKey = GlobalKey();
+  final GlobalKey _appsKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
 
   static const String _linkedinUrl = 'https://www.linkedin.com/in/vukan-markovic/';
   static const String _githubUrl = 'https://github.com/vukan-markovic';
+  static const String _pijaceNsPlayStoreUrl = 'https://play.google.com/store/apps/details?id=com.pijacens.pijaca_ns';
 
   Future<void> _openUrl(String url) async {
     final Uri uri = Uri.parse(url);
@@ -110,6 +112,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 _navButton('O meni', () => _scrollToSection(_aboutKey)),
                 _navButton('Veštine', () => _scrollToSection(_skillsKey)),
                 _navButton('Iskustvo', () => _scrollToSection(_experienceKey)),
+                _navButton('Aplikacije', () => _scrollToSection(_appsKey)),
                 _navButton('Kontakt', () => _scrollToSection(_contactKey)),
                 const SizedBox(width: 16),
                 ElevatedButton.icon(
@@ -184,6 +187,14 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                     },
                   ),
                   ListTile(
+                    leading: const Icon(Icons.android, color: Color(0xFF3DDC84)),
+                    title: const Text('Aplikacije', style: TextStyle(color: Colors.white)),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _scrollToSection(_appsKey);
+                    },
+                  ),
+                  ListTile(
                     leading: const Icon(Icons.email, color: Color(0xFF6366F1)),
                     title: const Text('Kontakt', style: TextStyle(color: Colors.white)),
                     onTap: () {
@@ -237,6 +248,13 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             _buildSectionHeader('Iskustvo & Projekti', Icons.rocket_launch_outlined),
             const SizedBox(height: 16),
             _buildExperienceList(isDesktop),
+            const SizedBox(height: 80),
+
+            // APPS SECTION
+            Container(key: _appsKey),
+            _buildSectionHeader('Moje Android Aplikacije', Icons.shop),
+            const SizedBox(height: 16),
+            _buildAppsSection(isDesktop),
             const SizedBox(height: 80),
 
             // CONTACT SECTION
@@ -583,6 +601,75 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           ),
         );
       }).toList(),
+    );
+  }
+
+  Widget _buildAppsSection(bool isDesktop) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(28.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF3DDC84).withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.shopping_bag, color: Color(0xFF3DDC84), size: 28),
+                ),
+                const SizedBox(width: 16),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Pijace NS – Cene na pijacama',
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'Android aplikacija na Google Play Store-u',
+                        style: TextStyle(color: Color(0xFF818CF8), fontWeight: FontWeight.w500),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Aplikacija namenjena praćenju aktuelnih cena na novosadskim pijacama. '
+              'Izgrađena u Flutter-u sa fokusom na brzinu, preglednost i lakoću korišćenja.',
+              style: TextStyle(fontSize: 16, color: Color(0xFF94A3B8), height: 1.6),
+            ),
+            const SizedBox(height: 20),
+            Wrap(
+              spacing: 8,
+              children: const [
+                Chip(label: Text('Flutter', style: TextStyle(fontSize: 12)), backgroundColor: Color(0xFF334155)),
+                Chip(label: Text('Android', style: TextStyle(fontSize: 12)), backgroundColor: Color(0xFF334155)),
+                Chip(label: Text('Firebase', style: TextStyle(fontSize: 12)), backgroundColor: Color(0xFF334155)),
+              ],
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              onPressed: () => _openUrl(_pijaceNsPlayStoreUrl),
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: const Text('Pogledaj na Google Play'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF3DDC84),
+                foregroundColor: Colors.black87,
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
