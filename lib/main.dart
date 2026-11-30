@@ -112,7 +112,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 _navButton('O meni', () => _scrollToSection(_aboutKey)),
                 _navButton('Veštine', () => _scrollToSection(_skillsKey)),
                 _navButton('Iskustvo', () => _scrollToSection(_experienceKey)),
-                _navButton('Aplikacije', () => _scrollToSection(_appsKey)),
+                _navButton('Aplikacija', () => _scrollToSection(_appsKey)),
                 _navButton('Kontakt', () => _scrollToSection(_contactKey)),
                 const SizedBox(width: 16),
                 ElevatedButton.icon(
@@ -187,8 +187,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                     },
                   ),
                   ListTile(
-                    leading: const Icon(Icons.android, color: Color(0xFF3DDC84)),
-                    title: const Text('Aplikacije', style: TextStyle(color: Colors.white)),
+                    leading: const Icon(Icons.shop, color: Color(0xFF3DDC84)),
+                    title: const Text('Izdvojena Aplikacija', style: TextStyle(color: Colors.white)),
                     onTap: () {
                       Navigator.pop(context);
                       _scrollToSection(_appsKey);
@@ -229,6 +229,13 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             _buildHeroSection(isDesktop),
             const SizedBox(height: 80),
 
+            // FEATURED APP SECTION (HIGHLIGHTED)
+            Container(key: _appsKey),
+            _buildSectionHeader('Izdvojeni Projekat • Google Play', Icons.star),
+            const SizedBox(height: 16),
+            _buildFeaturedAppCard(isDesktop),
+            const SizedBox(height: 80),
+
             // ABOUT SECTION
             Container(key: _aboutKey),
             _buildSectionHeader('O meni', Icons.person_outline),
@@ -248,13 +255,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             _buildSectionHeader('Iskustvo & Projekti', Icons.rocket_launch_outlined),
             const SizedBox(height: 16),
             _buildExperienceList(isDesktop),
-            const SizedBox(height: 80),
-
-            // APPS SECTION
-            Container(key: _appsKey),
-            _buildSectionHeader('Moje Android Aplikacije', Icons.shop),
-            const SizedBox(height: 16),
-            _buildAppsSection(isDesktop),
             const SizedBox(height: 80),
 
             // CONTACT SECTION
@@ -288,7 +288,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   Widget _buildSectionHeader(String title, IconData icon) {
     return Row(
       children: [
-        Icon(icon, color: const Color(0xFF6366F1), size: 28),
+        Icon(icon, color: const Color(0xFF3DDC84), size: 28),
         const SizedBox(width: 12),
         Text(
           title,
@@ -440,6 +440,175 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           ],
         );
       },
+    );
+  }
+
+  Widget _buildFeaturedAppCard(bool isDesktop) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [const Color(0xFF1E293B), const Color(0xFF0F172A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFF3DDC84).withValues(alpha: 0.4), width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF3DDC84).withValues(alpha: 0.15),
+            blurRadius: 30,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF3DDC84).withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(Icons.store, color: Color(0xFF3DDC84), size: 32),
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Text(
+                          'Pijace NS – Cene na pijacama',
+                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
+                        ),
+                        const SizedBox(width: 12),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF3DDC84),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            'GOOGLE PLAY',
+                            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 11),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Zvanična Android aplikacija za praćenje cena poljoprivrednih proizvoda na novosadskim pijacama',
+                      style: TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Ključne karakteristike aplikacije:',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              _featureChip(Icons.trending_up, 'Upoređivanje cena po pijacama'),
+              _featureChip(Icons.update, 'Redovna ažuriranja i tačni podaci'),
+              _featureChip(Icons.report, 'Slanje i prijava aktuelnih cena'),
+              _featureChip(Icons.bolt, 'Brz i moderan Flutter UI'),
+            ],
+          ),
+          const SizedBox(height: 28),
+          const Text(
+            'Pregled ekrana aplikacije (Screenshots):',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 260,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                _screenshotCard('assets/screenshots/01-pijace.png', 'Pregled Pijaca'),
+                const SizedBox(width: 16),
+                _screenshotCard('assets/screenshots/02-cene-na-pijaci.png', 'Cene proizvoda'),
+                const SizedBox(width: 16),
+                _screenshotCard('assets/screenshots/03-prijava-cene.png', 'Prijava i unosi'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 32),
+          Center(
+            child: ElevatedButton.icon(
+              onPressed: () => _openUrl(_pijaceNsPlayStoreUrl),
+              icon: const Icon(Icons.open_in_new, size: 20),
+              label: const Text('Preuzmite aplikaciju sa Google Play Store-a', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF3DDC84),
+                foregroundColor: Colors.black87,
+                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 18),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                elevation: 4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _featureChip(IconData icon, String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: const Color(0xFF334155),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: const Color(0xFF3DDC84)),
+          const SizedBox(width: 8),
+          Text(label, style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13, fontWeight: FontWeight.w500)),
+        ],
+      ),
+    );
+  }
+
+  Widget _screenshotCard(String assetPath, String title) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Colors.white24),
+              boxShadow: [
+                BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 8, offset: const Offset(0, 4)),
+              ],
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Image.asset(
+              assetPath,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          title,
+          style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13, fontWeight: FontWeight.w500),
+        ),
+      ],
     );
   }
 
@@ -601,75 +770,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           ),
         );
       }).toList(),
-    );
-  }
-
-  Widget _buildAppsSection(bool isDesktop) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(28.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF3DDC84).withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Icon(Icons.shopping_bag, color: Color(0xFF3DDC84), size: 28),
-                ),
-                const SizedBox(width: 16),
-                const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Pijace NS – Cene na pijacama',
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        'Android aplikacija na Google Play Store-u',
-                        style: TextStyle(color: Color(0xFF818CF8), fontWeight: FontWeight.w500),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Aplikacija namenjena praćenju aktuelnih cena na novosadskim pijacama. '
-              'Izgrađena u Flutter-u sa fokusom na brzinu, preglednost i lakoću korišćenja.',
-              style: TextStyle(fontSize: 16, color: Color(0xFF94A3B8), height: 1.6),
-            ),
-            const SizedBox(height: 20),
-            Wrap(
-              spacing: 8,
-              children: const [
-                Chip(label: Text('Flutter', style: TextStyle(fontSize: 12)), backgroundColor: Color(0xFF334155)),
-                Chip(label: Text('Android', style: TextStyle(fontSize: 12)), backgroundColor: Color(0xFF334155)),
-                Chip(label: Text('Firebase', style: TextStyle(fontSize: 12)), backgroundColor: Color(0xFF334155)),
-              ],
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: () => _openUrl(_pijaceNsPlayStoreUrl),
-              icon: const Icon(Icons.open_in_new, size: 18),
-              label: const Text('Pogledaj na Google Play'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF3DDC84),
-                foregroundColor: Colors.black87,
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
